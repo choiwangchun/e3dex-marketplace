@@ -1,0 +1,4 @@
+interface:
+  display_name: "E3D 기능 지도와 스킬 라우터"
+  short_description: "D00–D15 도메인별 기능 위치·모듈 번호·진입점·자동화 Tier 조회와 하위 스킬 연결"
+  default_prompt: "$e3d-feature-map으로 Spooler에서 스풀 도면을 만드는 기능이 어느 모듈과 명령에 있는지, 배치로 자동화할 수 있는지 알려줘."

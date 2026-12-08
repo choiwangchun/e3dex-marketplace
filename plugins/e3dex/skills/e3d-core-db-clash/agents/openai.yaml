@@ -1,0 +1,4 @@
+interface:
+  display_name: "E3D 코어 DB·검색·클래시·PML 브리지"
+  short_description: "Dabacon 요소 CRUD·UDA·검색·공간 쿼리, Clasher 간섭, 기하·단위 변환, PML 실행과 Standalone 호스트"
+  default_prompt: "$e3d-core-db-clash로 선택한 존 아래 PIPE를 찾아 주변 장비와 간섭 검사하고, 클래시와 의도된 접촉을 나눠서 보고해줘."

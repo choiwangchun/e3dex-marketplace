@@ -1,0 +1,4 @@
+interface:
+  display_name: "E3D 서포트 설계 (MDS·사내 표준)"
+  short_description: "MDS 진입 진단, 앤실러리·프레임·행거 생성과 Health Check, 행거 XML·ABA MTO, MDS 없는 사내 표준 서포트 배치"
+  default_prompt: "$e3d-supports-mds로 이 MDB에서 MDS를 쓸 수 있는지 먼저 확인하고, 선택한 배관 구간에 레스트와 가이드를 배치한 뒤 Health Check 결과를 알려줘."

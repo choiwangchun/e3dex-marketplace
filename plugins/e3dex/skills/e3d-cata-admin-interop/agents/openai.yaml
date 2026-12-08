@@ -1,0 +1,4 @@
+interface:
+  display_name: "CATALOGUE · ADMIN · INTEROP"
+  short_description: "E3D Paragon 카탈로그·스펙, Admin/Lexicon 조회, SMM·LFM, IFC·SDNF·Bocad·DGN·STL 변환과 배치 유틸리티 운용"
+  default_prompt: "$e3d-cata-admin-interop로 선택한 구조 영역을 SDNF로 내보내고, 사용된 프로파일 스펙과 UDA를 조회해 변환 로그와 출력 파일을 검수해줘."

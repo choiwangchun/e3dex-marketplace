@@ -1,0 +1,4 @@
+interface:
+  display_name: "DRAW · ISO · SPOOL"
+  short_description: "E3D Draw/ADP/ABA 도면, Isodraft 아이소, Spooler 번호·MTO 산출물 생성과 무인 자동화 경계 판단"
+  default_prompt: "$e3d-draw-iso-spool로 선택한 구역의 ABA 일괄 도면과 해당 배관의 아이소·스풀 번호·MTO를 만들고, 출력 파일과 무인 실행 가능 범위를 검수해줘."

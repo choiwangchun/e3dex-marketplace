@@ -1,0 +1,4 @@
+interface:
+  display_name: "E3D 분야별 모델링"
+  short_description: "장비·구조·HVAC·케이블·트레이·가공·지형·마이닝·홀 모델 생성과 질량·정합성·간섭 검증"
+  default_prompt: "$e3d-model-disciplines로 이 장비의 노즐을 확인하고, 장비를 받칠 철골 프레임을 만든 다음 간섭과 무게중심을 검토해줘."
