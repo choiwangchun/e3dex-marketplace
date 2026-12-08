@@ -10,7 +10,7 @@
 | **2** | 모듈 세션 안에서 실행하는 PML2 객체·함수나 PML1 매크로 | PML2 후보 2,957개(object-method 2,889, global-function 65, command 1, macro 2). PML1 매크로 5,762개 중 정적 후보 347, UI 연결 4,966, 미확정 449 |
 | **3** | 명령행·파일 계약에 정적 근거가 있는 독립 EXE·BAT | EXE 35, BAT 18. 상세 계약은 EXE 32, BAT 17 |
 | **4** | 3D 뷰포트, CIE 2D 편집, WinForms 마법사, PML 폼에 결합된 기능 | 콜백 1,726개, 폼 251개. 명령 키 → 폼까지 연결된 경로 52개 |
-| **X** | 제외 대상: 라이선스·인증 경계, 순정이 아닌 애드온, 배포 전용 파일 | — |
+| **X** | 제외 대상: **Admin 전담 영역(D11 Monitor·Admin·Lexicon·Global·DB 관리 도구), 카탈로그/스펙 쓰기(D10 쓰기), 공유 설치 폴더·`PMLLIB` 수정**, 라이선스·인증 경계, 순정이 아닌 애드온, 배포 전용 파일 | — |
 
 Tier 1 판정은 직접 타입만 본 결과다. 하위 호출이 UI를 쓸 수 있으므로 API마다 헤드리스 동작을 따로 검증해야 한다 [미확인].
 
@@ -68,9 +68,7 @@ Tier 1 판정은 직접 타입만 본 결과다. 하위 호출이 UI를 쓸 수 
 | `ImPLANT-I.exe` | `-f <macro filename>`, `-c <macro filename>` | 명령행 후보 |
 | `ImPLANT-I2.exe` | `-i [path] -o [path] -m [path] -summary -unicode -h` | 명령행 후보(GUI 서브시스템) |
 | `ImPLANT-STL.exe` | `<stl_filename> [-b] [-o <out>] [-r <report>] [-unicode] [-batch] [-?]` | 명령행 후보 |
-| `pmlscan.exe` | `<directory>` → `pml.index` | 명령행 후보 |
-| `Transc.exe` | `enc-in file-in enc-out file-out [options]`, `enc-in file-in enc-out -s`, `-?/-h/-l` | 명령행 후보 |
-| `dop.exe` | DICE, 모듈 37. `dop.bat`이 `message.dat`를 검사한 뒤 pause한다 | 조건부. BAT를 거치지 않고 실행 |
+| `Transc.exe` | `enc-in file-in enc-out file-out [options]`, `-?/-h/-l` | 명령행 후보 (사용자 작업 폴더 로컬 파일 전용; 설치 폴더 금지) |
 | `AVMapConverter.exe` | `ProcessArgs list[0..5]` → Src/Tgt 경로·응용·데이터 경로·디버그 필터. `Main`이 `Application.Run`을 호출한다 | 실험적. 창 생성 여부 [미확인] |
 | `plotcadc.bat` | `plotfile format printer [modifiers]` → hpgl/ps | 명령행 후보(프린터 드라이버 필요) |
 | `mmscmd.bat` | Clash Manager 배치 예제 → log | 실험적 |
@@ -78,7 +76,7 @@ Tier 1 판정은 직접 타입만 본 결과다. 하위 호출이 UI를 쓸 수 
 
 실행 원칙은 다음과 같다.
 
-- 대화형 pause가 있는 BAT는 직접 실행하지 않는다. `launch.bat`, `catalogue.bat`, `execute_plant_lfm.bat`, `dop.bat`, `set_project_evars.bat`이 여기에 속한다. 대신 BAT가 조립하는 인자를 재현해 EXE를 직접 호출한다.
+- 대화형 pause가 있는 BAT는 직접 실행하지 않는다. `launch.bat`, `catalogue.bat`, `execute_plant_lfm.bat`, `set_project_evars.bat`이 여기에 속한다. 대신 BAT가 조립하는 인자를 재현해 허용된 설계자 EXE만 직접 호출한다. DB 무결성 도구(DICE)와 공유 `PMLLIB` 인덱스 갱신 도구는 Admin 전담(Tier X)이므로 실행하지 않는다.
 - stdin은 비우고, 시간 제한을 두고, 하위 프로세스 트리를 함께 정리한다.
 - 성공 판정에는 종료 코드만 쓰지 않는다. 종료 코드, 지정 출력 파일의 존재·크기·수정 시각, 로그의 오류 패턴을 모두 확인한다. 종료 코드의 의미는 [미확인]이다.
 - 변환기가 E3D 매크로를 생성하면(ImPLANT, Bocad import) 생성된 매크로를 검토한 뒤 Tier 2 경로로 적용한다.
@@ -139,6 +137,7 @@ GUI 결합 기능은 마우스·키보드 조작이나 화면 캡처로 대신�
 
 ## 가드레일
 
+- **Admin·카탈로그 관리 비간섭 (Tier X)**: 프로젝트·MDB·DB 생성/설치/변경, 사용자·팀·권한, Monitor/Admin 모듈 전환, Lexicon UDA 정의, Global 멀티사이트, 카탈로그·스펙·물성 쓰기, DB 무결성 도구(DICE), 공유 `PMLLIB` 수정은 전담 Admin 영역이므로 에이전트가 간섭·실행하지 않는다. 기준 데이터는 현재 세션에서 읽기 전용으로만 조회한다.
 - **라이선스·인증**: Tier X다. 공개 세션 API(`Standalone.Open`)만 쓴다. 라이선스 구성요소를 추적·분석·조작하지 않는다. 기동·열기가 거부되면 E3D 메시지 원문만 전달하고 종료한다. 재시도 루프나 대체 인증 경로를 두지 않는다. 첫 실제 기동 검증은 다음 조건을 모두 갖춘 뒤에만 한다.
   - 사용자 승인
   - 정식 라이선스

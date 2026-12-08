@@ -105,6 +105,12 @@ def domain_details(data, domain):
     domain_id = domain["id"]
     names = set(domain["modules"])
     modules = [m for m in data["modules"] if m["name"] in names]
+    if domain.get("policy") == "admin-excluded":
+        return {
+            **domain, "modules": modules,
+            "tier1Apis": [], "tier2PmlGroups": [], "callAliases": [],
+            "tier3Exes": [], "sampleCommands": [],
+        }
     # Report the actual batch target separately from the registry executable.
     launch_files = {}
     for module in modules:
@@ -114,6 +120,8 @@ def domain_details(data, domain):
                 launch_files.setdefault(path.casefold(), []).append(module["name"])
     programs = []
     for program in data["tier3Exes"]:
+        if program.get("adminExcluded"):
+            continue
         via = launch_files.get(program["path"].casefold(), [])
         direct = in_domain(program["domains"], domain_id)
         if direct or via:
@@ -129,7 +137,13 @@ def domain_details(data, domain):
 
 def summary(data):
     fields = ("id", "name", "recordCount", "primaryTiers", "skills")
-    return {"meta": data["meta"], "domains": [{k: d[k] for k in fields} for d in data["domains"]]}
+    rows = []
+    for d in data["domains"]:
+        row = {k: d[k] for k in fields}
+        if "policy" in d:
+            row["policy"] = d["policy"]
+        rows.append(row)
+    return {"meta": data["meta"], "domains": rows}
 
 
 def scalar(value):

@@ -10,7 +10,7 @@ MDS 진입 시 `PMLUI/des/mds/XSUPPAPP`는 먼저 `!!mdsStartupError`를 지운�
 |---|---|---|---|
 | 1 | `'/MDS-Ancillaries'.dbref()` | Master specification `/MDS-Ancillaries` does not exist | MDS 앤실러리 스펙이 든 카탈로그 DB를 MDB에 포함한다(관리자). |
 | 2 | `'/MDF'.dbref()` | Master specification `/MDF` does not exist | MDS 프레임 스펙 DB를 MDB에 포함한다(관리자). |
-| 3 | `coll all APPLDW with purp eq ('MDST')` | 프레임 템플릿용 application data world 없음 | 템플릿 DB를 MDB에 포함한다. 구형 `/MDS/TEMPLATES` 사이트가 있으면 메시지가 달라지며, 리본 ADMIN 탭의 변환 도구로 APPLDW 영역으로 옮겨야 한다. |
+| 3 | `coll all APPLDW with purp eq ('MDST')` | 프레임 템플릿용 application data world 없음 | 템플릿 DB를 MDB에 포함한다(관리자). 구형 `/MDS/TEMPLATES` 사이트가 있으면 메시지가 달라지며, APPLDW 영역으로의 변환은 전담 관리자가 수행한다. |
 | 4 | `coll all APPLDW with purp eq ('MDSS')` | 특수 템플릿용 application data world 없음 | 위와 같다. 구형 사이트는 `/MDS/SPECIALS`다. |
 | 5 | `coll all APPLDW with purp eq ('MDSH')` | 행거 템플릿용 application data world 없음 | 위와 같다. 구형 사이트는 `/MDS/HANGERS`다. |
 | 6 | `'/MDS/ATTA/DEFAULTS'.dbref()` | Application Defaults site `/MDS/ATTA/DEFAULTS` does not exist | 응용 기본값 사이트를 만들거나 포함한다(관리자). 기본값 섹션 예: `/MDS/ATTA/DEFAULTS/AC10` |
@@ -22,7 +22,7 @@ MDS 진입 시 `PMLUI/des/mds/XSUPPAPP`는 먼저 `!!mdsStartupError`를 지운�
 3. `!!mdsAncillaryObj`가 정의되지 않았으면 `!!buildMDSForms()`를 호출한다.
 4. `!!MdsDflts.init('')`: 기본값을 초기화한다.
 
-진단은 조회로만 수행한다. 누락 DB 포함, 사이트 생성, 구형 템플릿 변환은 프로젝트 관리 작업이므로 사용자에게 보고하고 관리자 승인을 받는다. MDU DB 선택은 `AVEVA.MDS.CommandMdsMduDatabase`(`setMduDb`)를 쓰고, Paragon 쪽 기본값은 `AVEVA.Catalogue.CommandMdsDefaults`·`CommandMdsMduDatabase`를 쓴다.
+진단은 읽기 전용 조회로만 수행한다. 누락 DB 포함, 사이트 생성, 구형 템플릿 변환, Paragon 쪽 MDS 기본값 변경은 **전담 Admin/카탈로그 관리자 영역(Tier X)** 이므로 에이전트가 직접 실행하지 않고 진단 결과와 요청 사항만 보고한다. 현재 Design 세션의 MDU DB 조회·선택은 `AVEVA.MDS.CommandMdsMduDatabase`(`setMduDb`)를 참고한다.
 
 ## 2. 프레임워크 (Frameworks)
 

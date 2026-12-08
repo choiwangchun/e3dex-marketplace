@@ -38,18 +38,18 @@
 
 | 모듈 | 번호 | 런처 분기 (launch.bat) | 커널 등록 EXE | Addins.xml 순정 선언 | Customization.xml 순정 선언 | PMLUI | 비고 |
 |---|---:|---|---|---:|---:|---|---|
-| **Monitor** | 0 | `mon.exe` | `mon.exe` | 1 | 3 | `PMLUI/mon` | 기본 시작 모듈이다. 첫 인자가 비었거나 인식되지 않으면 `mon.exe %1`, EXE 검색이 실패하면 `mon.exe ""`로 대체한다 |
-| Admin | 1 | `adm.exe` | **미설치** | — | — | `PMLUI/mon/monit/minstall`(ADMIN 호출) | U-01 부분 해결 |
-| Specon | 17 | 분기 없음 | `spc.exe` | 미확인 | 미확인 | — | |
-| **Propcon** | 27 | `des.exe -module=27 -modulename=Propcon` | `cata.exe`(`module == 27` 분기) | 미확인 | 미확인 | `PMLUI/des/data/mloadprop` | |
+| **Monitor** | 0 | `mon.exe` | `mon.exe` | 1 | 3 | `PMLUI/mon` | **Admin 전담 (Tier X — 에이전트 비간섭)** |
+| Admin | 1 | `adm.exe` | **미설치** | — | — | — | **Admin 전담 (Tier X — 에이전트 비간섭)** |
+| Specon | 17 | 분기 없음 | `spc.exe` | 미확인 | 미확인 | — | 카탈로그·스펙 관리(쓰기 금지, 조회만 현재 세션에서) |
+| **Propcon** | 27 | `des.exe -module=27 -modulename=Propcon` | `cata.exe`(`module == 27` 분기) | 미확인 | 미확인 | — | 물성 DB 관리(쓰기 금지) |
 | **Isodraft** | 33 | `iss.exe` | `iss.exe` | 10 | 3 | `PMLUI/iso` | |
 | Isodraw | 35 | 분기 없음 | `isd.exe`(네이티브 GUI) | 미확인 | 미확인 | — | Isometric Return File 문자열 |
-| Dop (DICE) | 37 | `dop.bat`(인자 없음, `message.dat` 검사 후 pause) | `dop.exe` | — | — | — | |
+| Dop (DICE) | 37 | — | DB 무결성 도구 | — | — | — | **Admin 전담 (Tier X — 에이전트 실행 금지)** |
 | **Draw** | 40 | 분기 없음 | `draw.exe` | 17 | 6 | `PMLUI/DRA` | Addin·사용자화 로드 후 이벤트 루프에 진입한다 |
-| Lexicon | 68 | `lex.exe` | **미설치** | — | — | `PMLUI/DRA/data/dictionary.dat`(UDA 정의) | U-01 부분 해결 |
+| Lexicon | 68 | `lex.exe` | **미설치** | — | — | — | **Admin 전담 (Tier X — UDA는 현재 세션 읽기 전용 API로만 조회)** |
 | **Model / Design** | 78 | `des.exe` | `des.exe` | 30 | 21 | `PMLUI/des`, `lfmpdmsui/des` | 매개변수 없는 `Standalone.Start()`의 기본값 |
 | **Draft** | 79 | `dra.exe` | `dra.exe` | 미확인 | 미확인 | `PMLUI/DRA`(DRAW/DRAFT 공용) | Draft .NET 인터페이스 |
-| **Paragon** | 81 | `des.exe -module=81 -modulename=Paragon` | `cata.exe` | 12 | 6 | `PMLUI/cat` | 런처는 `des.exe`, 커널 등록은 `cata.exe`다 |
+| **Paragon** | 81 | `des.exe -module=81 -modulename=Paragon` | `cata.exe` | 12 | 6 | `PMLUI/cat` | 카탈로그·스펙 관리(쓰기 금지, 현재 세션 읽기 전용 조회만) |
 | **Spooler** | 83 | `des.exe -module=83 -modulename=Spooler` | `des.exe` | 12 | 3 | `PMLUI/spl` | |
 | **SMM** | 97 | 분기 없음 | `smm.exe` | 16 | 13 | `PMLUI/smm` | Schematic Model Manager |
 | Steel Fabricator | 105 | — | `fab.exe` **미설치** | — | — | `PMLUI/fab`(`!!appfabmain`) | Design 세션 PML로만 접근한다 |
@@ -60,7 +60,7 @@
 
 | 번호 | 모듈 | 등록 EXE | 설치 |
 |---:|---|---|---|
-| 2 / 3 / 4 / 5 | GlobalAdmin / Dbutil / Make / Rescue | 연결 미확정 | — |
+| 2 / 3 / 4 / 5 | GlobalAdmin / Dbutil / Make / Rescue | Admin 전담 (Tier X) | 비간섭 |
 | 84 / 95 / −1 | Dars / Toolbox / Unset(상태값) | 연결 미확정 | — |
 | 90 / 91 / 92 / 93 | HullDesign / MarineDrafting / Outfitting / OutfittingDraft | `marhdes` / `mardra` / `marodes` / `marodra` | 미설치 |
 | 98 / 99 | Diagrams / Tags | `diagrams` / `tags` | 미설치 |
@@ -74,9 +74,9 @@
 |---|---|---|
 | **Draw 40 vs Draft 79** | 서로 다른 EXE다. `draw.exe` = Draw 40, `dra.exe` = Draft 79. launch.bat의 Draft 분기는 `dra.exe`를 선택한다. Draw는 .NET 4.6.1과 StarsoftSC·WebComputation 프로빙이 필요하고 CIE 상호작용 계층을 상속한다. Draft는 .NET 4.0이고 프로빙이 없다. PMLUI는 `PMLUI/DRA`를 공유한다(`floadapp`: DRAW/DRAFT→`CALLDRA`). | U-02 해결 [관측]. 두 EXE가 런타임에 같은 구성을 읽는지는 [미확인] |
 | **Isodraft 33 vs Isodraw 35** | `iss.exe`는 관리형 Isodraft 모듈 호스트다. `Isd.exe`는 네이티브 GUI Isodraw다. `isba.exe`는 Isodraft가 아니라 Bocad-3D 유틸리티이며 등록표에 없다. | U-03 부분 해결 |
-| **Paragon 81 / Propcon 27 / Specon 17** | 런처는 Paragon·Propcon을 `des.exe -module=81/27`로 띄운다. 커널 등록상으로는 `cata.exe`(81, 27 분기)다. Specon은 `spc.exe`(17)다. | [관측] |
+| **Paragon 81 / Propcon 27 / Specon 17** | 카탈로그·스펙·물성 관리 모듈이다. 에이전트는 이들 모듈을 띄우거나 쓰지 않고, 현재 Design/Draw 세션에서 읽기 전용 조회만 수행한다. | [관측] |
 | **Spooler 83** | 별도 EXE가 없다. `des.exe -module=83 -modulename=Spooler`로 기동한다. | [관측] |
-| **Admin 1 / Lexicon 68** | `adm.exe`·`lex.exe`가 설치본에 없다. 런처는 검색이 실패하면 `mon.exe`로 대체한다. ADMIN 전환은 Monitor PML(`minstall`)에 있다. | U-01 부분 해결 |
+| **Monitor 0 / Admin 1 / Lexicon 68** | **Admin 전담 영역(Tier X)** 이다. `adm.exe`·`lex.exe`는 설치본에 없으며, 에이전트는 Monitor·Admin·Lexicon에 진입하거나 전환하지 않는다. | [관측] |
 
 ## 런처 인자 조립 [관측]
 
@@ -88,7 +88,7 @@
 ```
 
 - 고정 인자가 있는 분기는 Paragon(`-module=81 -modulename=Paragon`), Propcon(`-module=27 -modulename=Propcon`), Spooler(`-module=83 -modulename=Spooler`)다.
-- `launch.bat`, `catalogue.bat`, `execute_plant_lfm.bat`, `dop.bat`, `set_project_evars.bat`은 적어도 한 경로에서 대화형 pause가 생긴다. 무인 실행에서는 BAT를 직접 호출하지 않는다. BAT가 조립하는 인자를 재현해 EXE를 직접 띄운다 [추론].
+- `launch.bat`, `catalogue.bat`, `execute_plant_lfm.bat`, `set_project_evars.bat`은 적어도 한 경로에서 대화형 pause가 생긴다. 무인 실행에서는 BAT를 직접 호출하지 않는다. BAT가 조립하는 인자를 재현해 허용된 설계자 EXE만 직접 띄운다 [추론].
 - `AVEVA_PRODUCT` 값은 런처마다 다르다. `launch.bat`=`3D`, `catalogue.bat`=`CATALOGUE`, `execute_plant_lfm.bat`=`PDMS`다.
 
 ## 환경 변수 [관측]
@@ -161,7 +161,8 @@ synonym 정의와 Addin 바인딩은 265개다. 호출에서 관측된 `CALL*` �
 | 도면 생성·갱신 | Draft 79 우선, Draw 40 | Draw는 4.6.1과 추가 프로빙이 필요하다 |
 | 아이소 | Isodraft 33 | Design 세션에서 `isoInitialise`가 필요한지는 [미확인] |
 | 스풀 | Spooler 83 | |
-| 카탈로그·스펙 / 물성 / Specon | Paragon 81 / Propcon 27 / Specon 17 | |
+| 카탈로그·스펙·UDA 조회 | 현재 Design 78 / Draw 40 세션 (읽기 전용) | Paragon 81·Propcon 27·Specon 17 쓰기 금지 |
+| Monitor · Admin · Lexicon · Global · DICE | **금지 (Admin 전담 Tier X)** | 에이전트 진입·전환·실행 금지 |
 | 계통도 | SMM 97 | |
 | 점군 | LFM(x64) 별도 프로세스 | 같은 프로세스에 넣지 않는다 |
 

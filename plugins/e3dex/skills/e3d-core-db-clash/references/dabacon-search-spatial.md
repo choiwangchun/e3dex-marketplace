@@ -63,7 +63,7 @@ E3D 2.10 설치본의 공개 .NET API 중 D01(Dabacon DB·Project·MDB·Revision
 | 속성 메타데이터 | `DbAttribute.GetDbAttribute`(3), `DbAttribute.GetAllAttributes`, `DbAttribute.Name` |
 | UDA 허용값 | `DbAttribute.GetAllowedUDAValuesAndDescriptions`(2) |
 
-UDA 정의(Lexicon 68)의 독립 EXE `lex.exe`는 설치본에 없다. 따라서 UDA는 이 API로 조회만 한다. 설치본의 UDA 정의 근거 데이터는 `PMLUI/DRA/data/dictionary.dat`(`UWRL`·`UGRO`·`UDA`)와 `data/MDS-CPL-UDA.pmlmac`(NEW UDA)에 있다.
+UDA 정의(Lexicon 68)의 생성·변경은 전담 Admin 영역(Tier X)이다. 이 스킬에서는 위 읽기 전용 API로 기존 UDA 메타데이터와 허용값만 조회한다.
 
 ## 검색과 필터
 
@@ -122,9 +122,9 @@ Claim·Revision·Status·AcceptReject는 Tier 1→2로 판정됐다. 상태 관�
 
 `[PMLNetCallable]`이 직접 붙은 D01 타입은 `StatusManagement`, `XmlIONet`, `DbViewIONet`이다. PML 매크로 안에서 상태 관리, XML 입출력, DB View를 써야 할 때 이 타입을 먼저 검토한다. 연동 방법은 [PML 브리지](pml-bridge-standalone.md#pmlnet-연동)를 본다.
 
-## Global (멀티사이트)
+## Global (멀티사이트) — Admin 전담 제외
 
-`GlobalCommands.dll`, `Aveva.Core.Global(.Implementation).dll`, `AVEVA.Global.AddIn.*`(`SystemDBHandler.GetExtractDatabases`)이 있다. UI 키 `AVEVA.Global.CommandGlobal`은 PML `designGlobalFunctions.execute`로 이어진다. Tier는 2/4다. 서비스 전제조건이 [미확인]이므로 사용자가 Global 환경을 명시하지 않으면 다루지 않는다.
+Global 멀티사이트 제어, Extract/System DB 관리, 프로젝트·MDB·DB 구성 변경은 **전담 Admin 영역(Tier X)** 이므로 이 스킬에서 호출하거나 간섭하지 않는다. 현재 세션에서 DB 목록을 확인할 때는 `MDB.GetDBArray` 읽기 전용 조회만 사용한다.
 
 ## 근거 범위
 

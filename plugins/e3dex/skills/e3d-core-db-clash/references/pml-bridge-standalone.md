@@ -170,7 +170,7 @@ endhandle
 
 ### PML 회귀 시험
 
-pmlunit(`PMLUNITASSERT.fail` 등, `PMLLIB/pmlunit/objects/pmlunitassert.pmlobj` L345 이후)으로 래퍼와 상태 객체를 시험한다. `pmlscan.exe <directory>`는 `pml.index`를 다시 만든다(Tier 3). 설치본의 `PMLLIB/pml.index`는 다시 쓰지 않고, 작업 디렉터리 대상으로만 쓴다.
+pmlunit(`PMLUNITASSERT.fail` 등, `PMLLIB/pmlunit/objects/pmlunitassert.pmlobj` L345 이후)으로 래퍼와 상태 객체를 시험한다. 공유 E3D 설치본의 `PMLLIB` 및 `pml.index`는 전담 Admin 영역이므로 절대 수정·재생성하지 않는다.
 
 ## PML.NET 연동
 

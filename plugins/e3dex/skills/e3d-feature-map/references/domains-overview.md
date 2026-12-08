@@ -26,7 +26,7 @@
 | D06.4 HVAC | 4 | 23 / 754 | `HVACSPLITMANAGER.setPlane`, `PMLUI/des/hvacadv/mvalidcompcr` |
 | D06.5 Cable Tray | 0 | 0 / 68 | 후보 없음 (`cblChooseTrayComponent` 미해석) |
 | D06.6 Cabling System | 10 | 0 / 0 | `CABLEALERT.cableAlert` |
-| D06.7 Supports | 228 | 1 / 15 | `MDSACTIVECONTROLDATA.collectBores`, `data/MDS-CPL-UDA.pmlmac` |
+| D06.7 Supports | 228 | 1 / 15 | `MDSACTIVECONTROLDATA.collectBores` |
 | D06.x Discipline-adjacent | 205 | 0 / 0 | `HMHOLETYPEMANAGER.isSelected` |
 | D06.x Mining | 63 | 0 / 0 | `MMMCONVEYOR.imperialUnitsDefaults` |
 | D06.x Pipe fabrication | 60 | 0 / 0 | `!!pfRotatePosition` |
@@ -36,9 +36,8 @@
 | D07 Draw | 132 | 78 / 1,253 | `DRAVIEWLIMITS.getViewLimitsArray`, `PMLUI/DRA/gen/isystem` |
 | D08 Isodraft | 56 | 55 / 329 | `ISODATA.clear`, `PMLUI/iso/opt/ucomt` |
 | D09 Spooler | 86 | 3 / 8 | `SPLBENDN.ce`, `PMLUI/spl/admin/binload` |
-| D10 Paragon·Catalogue·Spec | 103 | 17 / 223 | `STCHOOSEDATA.getSelTabs`, `PMLUI/cat/gen/eprims` |
-| D11 Monitor | 1 | 2 / 27 | `MONUSERDFLTS.monUserDflts`, `PMLUI/mon/admin/dadmdflts` |
-| D11 Admin·Lexicon | 83 | 0 / 1 | `ADMENGINEERINGDATABASES.getBaseName` |
+| D10 Paragon·Catalogue·Spec (읽기 전용 조회) | 103 | 17 / 223 | `STCHOOSEDATA.getSelTabs` (쓰기는 Admin X) |
+| D11 Monitor · Admin · Lexicon | — | — | **제외 (Admin 전담 — Tier X, 에이전트 간섭 금지)** |
 | D12 Integrator / Schematic | 0 | 1 / 3 | `PMLUI/smm/admin/vars` (`integratorInit` 미해석) |
 | D13 Laser | 5 | 3 / 7 | `ZFlaserModelExec.ZFLaserModelExec` |
 | D14 Interop | 311 | 1 / 52 | `IFCEXPORTEROBJ.getTolerance`, `PMLUI/intf/review/mexprep` |
@@ -63,7 +62,7 @@
   - 프로젝트·MDB 열기와 claim, 요소 식별, 속성 읽기·쓰기, 타입 검사
   - 검색·타입 필터, DB XML 입출력과 XSD 생성, Database View(필터된 DataTable)
   - 리비전 조회(RevisionControl), 승인 변경 반영(AcceptReject), 상태 관리(StatusManagement)
-  - Global 멀티사이트(트랜잭션, 잠금·격리 조회, 모듈 ping)
+  - Global 멀티사이트·DB 관리(GlobalAdmin/Dbutil/Make/Rescue)는 **Admin 전담 영역(Tier X)** 으로 에이전트가 간섭하지 않는다.
 - **② 진입점**:
   - .NET:
     - `Aveva.Core.Database`(공개 타입 168): `DbElement.GetElement`·`SetAttribute`, `DbElementType.IsAttributeValid`, `DbAttribute.GetDbAttribute`, `MDB.Claim`, `Project.OpenMDB`, `DbDouble.ConvertUnits`
@@ -71,9 +70,8 @@
     - `Aveva.Core.Database.Xml`(40) `DbDocument.GenerateXsdForMdb`·`ImportToDbs`, `Aveva.Core.Database.View`(82) `DbView.FilteredDataTable`
     - `Aveva.Core.RevisionControl`(27) `RevisionControlManager.GetRevisions`, `Aveva.Core.AcceptReject`(12) `ARXmlDataSet.ReplaceContentWithAcceptedChanges`
   - PML.NET 노출 타입: `Aveva.Core.DataManagement.PML.StatusManagement`, `Aveva.Core.Database.Xml.XmlIONet`, `Aveva.Core.Database.View.DbViewIONet`
-  - Global: `GlobalCommands.dll`, `Aveva.Core.Global(.Implementation).dll`, `AVEVA.Global.AddIn.*`(`SystemDBHandler.GetExtractDatabases`). UI 키 `AVEVA.Global.CommandGlobal`은 PML `designGlobalFunctions.execute`를 거쳐 `glbModulesPing`·`glbQryLockIsol`·`glbTransactions` 폼으로 이어진다.
-  - 커널 등록: GlobalAdmin 2, Dbutil 3, Make 4, Rescue 5. 등록만 확인됐고 EXE 연결은 미확정이다.
-- **③ Tier**: DB·검색·XML·View는 1이다. Claim·Revision·Status·AcceptReject는 1→2다. Global은 2/4이며 서비스 전제조건은 [미확인]이다.
+  - **Admin 제외 범위**: Global 멀티사이트 제어와 커널 관리 모듈(GlobalAdmin 2, Dbutil 3, Make 4, Rescue 5)은 전담 Admin 영역(Tier X)이므로 에이전트가 호출·간섭하지 않는다.
+- **③ Tier**: DB·검색·XML·View는 1이다. Claim·Revision·Status·AcceptReject는 1→2다. Global·DB 관리는 X(Admin 전담)다.
 - **④ 근거**: 기능 레코드 183. 상세 API는 `e3d-core-db-clash` 스킬의 참고 문서에 있다.
 
 ## D02 · PML1 / PML2 / PML.NET 엔진
@@ -92,9 +90,9 @@
   - 규모:
     - PML2는 소스 6,073, 객체 1,311, 전역 함수 2,840, 메서드 35,367, 명령 698, 폼 선언 1,209다.
     - PML1은 PMLUI 매크로 5,682, 폼 선언 1,430이다. 상위 별칭은 `CALLDCT` 4,498, `CALLIB` 1,921, `CALLDRG` 1,387이다.
-  - `pmlscan.exe <directory>`는 `pml.index`를 쓴다(오류 문자열 `PMLSCAN: Requires a <directory> argument`). `PMLLIB/pml.index`는 7,886행이다.
+  - 공유 `PMLLIB/pml.index`(7,886행) 갱신·수정은 설치 폴더/Admin 영역(Tier X)이므로 에이전트가 실행하지 않는다.
   - pmlunit: `PMLUNITASSERT.fail`(`PMLLIB/pmlunit/objects/pmlunitassert.pmlobj` L345), `TESTASSERT.setup`
-- **③ Tier**: 브리지는 1, `pmlscan`은 3이다.
+- **③ Tier**: 브리지는 1이다. 공유 `PMLLIB` 수정·인덱스 재생성은 X(Admin 전담)다.
 - **④ 근거**: 기능 레코드 20.
 
 ## D03 · 응용 프레임워크와 셸
@@ -221,31 +219,24 @@ UIC는 `AVEVA.Design.piping/steelwork/hvac/cabling/supports/terrain/mining.uic`�
 - **③ Tier**: 2. 메인 폼 callback은 UI 경로이므로 무인 실행 대상이 아니다.
 - **④ 근거**: 기능 레코드 104.
 
-## D10 · Paragon · 카탈로그·스펙 · Propcon · Specon
+## D10 · 카탈로그 · 스펙 · 물성 조회 (읽기 전용; 쓰기는 Admin X)
 
-- **① 기능**: 카탈로그·카테고리·파트 월드·파트 패밀리·데이터셋을 다룬다. 파이프·노즐·프로파일 스펙과 스펙 월드, 볼트 테이블, COCO 테이블, 섹션·강재 카테고리, 심볼 셋, 텍스트, 표면 처리, GMSS, 표현 규칙, 조인트 스펙 가져오기, MDS 기본값, PRM 게이트웨이, 물성(Propcon)을 지원한다.
-- **② 진입점**:
-  - 기동: `des.exe -module=81 -modulename=Paragon`, `cata.exe`(81, `module == 27` 분기), `spc.exe`(Specon 17)
-  - UIC `Paragon.uic`(탭 3), `AVEVA.catalogue.applications.uic`(탭 9)
-  - 키: `AVEVA.Catalogue.CommandCreateCatalogue`·`CommandCreatePipeSpec`·`CommandModifyPipeSpec`·`CommandCreateNozzleSpec`·`CommandCreateProfileSpec`·`CommandConvertSpec`·`CommandCreateBoltTable`·`CommandCreateCocoTable`·`CommandJointSpecImport`·`CommandDefineProperties` 등
-  - PMLUI `cat`(파일 295, 폼 62): `cat/specs/init`, `cat/gen`(`eprims`, GMSS `egmelem`), `cat/pipe`, `cat/stl`, `cat/text`
-  - PML2 `STCHOOSEDATA.getSelTabs`, `APPCATACCO.modifyForm`, `APPCATELEC.modifyForm`
-  - Propcon은 `des.exe -module=27`로 기동한다. `PMLUI/des/data/mloadprop`이 Properties DB에 밀도 표를 적재한다.
-- **③ Tier**: 2(module 81·27 디스패치 + 카탈로그 PML).
-- **④ 근거**: 기능 레코드 800.
+- **① 기능**: 카탈로그·카테고리·스펙·볼트 표·COCO 표·구경/단부 규칙·텍스트·물성(Properties DB)은 전사/프로젝트 공유 기준 데이터다. 에이전트는 **현재 열린 Design/Draw 세션에서 읽기 전용 조회만** 수행하며, Paragon·Propcon·Specon 모듈 진입 및 카탈로그·스펙·물성의 생성·수정·변환은 전담 관리자 영역(Tier X)으로 간섭하지 않는다.
+- **② 진입점 (읽기 전용)**:
+  - 모듈 참고: Paragon(81, `des.exe -module=81`/`cata.exe`), Propcon(27, `des.exe -module=27`), Specon(17, `spc.exe`) — **에이전트 진입·쓰기 금지**
+  - Tier 1 읽기 전용 조회: `TypeFilter.ScanBelow`, `DbElement.Members`, `DbElement.GetAsString`, `DbElementType.IsAttributeValid`, `DbAttribute.GetAllowedUDAValuesAndDescriptions`
+  - Tier 2 읽기 전용 조회: `STCHOOSEDATA.getSelTabs()` (`PMLLIB/paragon/objects/stchoosedata.pmlobj` L652 — 스펙 선택 표 조회)
+- **③ Tier**: 읽기 전용 조회는 1/2, 카탈로그·스펙·물성 쓰기·생성은 **X (Admin/카탈로그 관리자 전담)**.
+- **④ 근거**: 기능 레코드 800. 상세 절차는 `e3d-cata-interop` 스킬의 [카탈로그·스펙 읽기 전용 조회](../../e3d-cata-interop/references/paragon-catalogue-specs.md)를 본다.
 
-## D11 · Monitor · Admin · Lexicon
+## D11 · Monitor · Admin · Lexicon (Admin 전담 — Tier X, 비간섭)
 
-- **① 기능**: 프로젝트·MDB 선택, DB 목록, 모듈 전환, 표준 DB 설치(ADMIN 전환), 엔지니어링 DB 관리, 사용자 기본값, Lexicon UDA·UDET 정의를 다룬다.
-- **② 진입점**:
-  - `mon.exe`(0)는 런처의 기본·대체 모듈이다.
-  - PML1 `PMLUI/mon`은 파일 28개, 폼 9개다. `admin/start`가 `!!MonitorStart()`를 호출한다. `monit/fmdbs`는 MDB 선택, `monit/minstall`은 독립 `ADMIN` 명령이다.
-  - PML2: `!!adminForms`, `ADMENGINEERINGDATABASES.getBaseName`, `MONUSERDFLTS.monUserDflts`
-  - 키: `AVEVA.DesignGeneral.CommandCheckAdmin`(→ `chkAdmin` 폼)
-  - Admin(1)의 `adm.exe`와 Lexicon(68)의 `lex.exe`는 설치본에 없다. 런처는 검색이 실패하면 `mon.exe`로 대체한다.
-  - Lexicon 근거 데이터: `PMLUI/DRA/data/dictionary.dat`(`UWRL`·`UGRO`·`UDA`), `data/MDS-CPL-UDA.pmlmac`(NEW UDA)
-- **③ Tier**: 2/X. Admin·Lexicon 독립 호스트는 [미확인]이다. 모듈 전환은 무인 세션의 프로세스 모델과 충돌하므로 자동화 대상이 아니다.
-- **④ 근거**: 기능 레코드 330.
+- **① 정책**: 프로젝트·MDB·DB 생성/설치/변경, 사용자·팀·권한, 모듈 강제 전환, Lexicon UDA/UDET 정의 생성·변경, 엔지니어링 DB 관리는 **전담 Admin 영역(Tier X)** 이다. 에이전트는 이 도메인의 모듈을 열거나 전환·수정·실행하지 않는다.
+- **② 관측 사실 (참고용)**:
+  - `adm.exe`(Admin 1)와 `lex.exe`(Lexicon 68)는 설치본에 없다. `mon.exe`(Monitor 0)는 관리자/기본 시작 모듈이며 에이전트 자동화 대상이 아니다.
+  - 현재 열린 Design/Draw 세션에서 DB 목록이나 UDA 허용값을 **읽기 전용으로 참고**해야 할 때는 Admin 모듈을 열지 않고 `MDB.GetDBArray`·`DbAttribute.GetAllAttributes`·`DbAttribute.GetAllowedUDAValuesAndDescriptions`만 사용한다.
+- **③ Tier**: **X (어드민 전담 — 에이전트 간섭 금지)**.
+- **④ 근거**: 기능 레코드 330 (정적 분류용 집계만 유지; 실행 진입점 및 스킬 라우팅에서 제외).
 
 ## D12 · SMM · Integrator · Diagrams · ConnMap · SVGCompare · InstrumentationImport
 
@@ -291,13 +282,11 @@ UIC는 `AVEVA.Design.piping/steelwork/hvac/cabling/supports/terrain/mining.uic`�
 
 Connect SDK의 자격 증명·데몬 구성요소는 인증 경계이므로 다루지 않는다(Tier X). 기능 레코드는 967건이다.
 
-## D15 · 독립 · 배치 유틸리티
+## D15 · 로컬 · 배치 유틸리티
 
 | 도구 | 역할 · 계약 | Tier |
 |---|---|---|
-| `pmlscan.exe` | `<directory>` → `pml.index` | 3 |
-| `Transc.exe` | `enc-in file-in enc-out file-out [options]`, `enc-in file-in enc-out -s`(제자리), `-?/-h/-l` | 3 |
-| `dop.exe` (+`dop.bat`) | DICE(DB 무결성), 모듈 37. 배치가 `message.dat`를 검사한 뒤 pause한다 | 3 (조건부) |
+| `Transc.exe` | `enc-in file-in enc-out file-out [options]`, `-?/-h/-l` (사용자 작업 폴더 로컬 파일 전용; 설치 폴더 대상 금지) | 3 |
 | `plotcadc.bat` | `plotfile format printer [modifiers]` → hpgl/ps | 3 |
 | `cmwizard.bat` / `mmscmd.bat` | Clash Manager 마법사 / 배치 예제(→ log) | 4 / 3 |
 | `bpm.bat` | Background Process Manager 런처 | 3 |
@@ -305,5 +294,6 @@ Connect SDK의 자격 증명·데몬 구성요소는 인증 경계이므로 다�
 | `PDMSConsole.exe` / `PDMSWait.exe` / `Launcher.exe` | 콘솔·로그 제어, 대기, 프로세스 기동 도우미(`PDMS_CONSOLE_*`, `PDMS_LAUNCHER_*`) | [미확인] |
 | `Core3DVars.exe` | 프로세스 환경 → 임시 `Core3DVars.bin` | [미확인] |
 | `DimensionControlDesigner.exe`, `ResourceEditor.exe` | GUI 도구 | 4 |
+| DB 무결성 도구(DICE) / 공유 `PMLLIB` 인덱서 | DB 관리 및 공용 설치 폴더 인덱스 갱신 | **X (Admin 전담 — 실행 금지)** |
 
-기능 레코드는 49건이다. 대화형 pause가 있는 BAT(`launch.bat`, `catalogue.bat`, `dop.bat`, `set_project_evars.bat`)는 무인 실행에서 직접 호출하지 않는다. 대신 BAT가 조립하는 인자를 재현한다([자동화 Tier](automation-tiers.md#tier-3-실행-파일과-배치)).
+기능 레코드는 49건이다. 대화형 pause가 있는 BAT(`launch.bat`, `catalogue.bat`, `set_project_evars.bat`)는 무인 실행에서 직접 호출하지 않는다. 대신 BAT가 조립하는 인자를 재현한다([자동화 Tier](automation-tiers.md#tier-3-실행-파일과-배치)). DB 무결성 도구와 공유 `PMLLIB` 인덱스 갱신은 Admin 영역이므로 에이전트가 실행하지 않는다.

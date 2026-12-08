@@ -19,7 +19,8 @@ E3D 2.10 설치본 정적 분석 카탈로그를 근거로 답한다. 이 카탈
 | MDS 서포트·행거, 서포트 아이소 설정, 서포트 스풀링 | D06.7 | [e3d-supports-mds](../e3d-supports-mds/SKILL.md) |
 | DRAW PIPING PLAN 작성, 배관 간격 치수, 라인번호·BOP 지시선, DWG·PDF 검수 | D07 (배관 평면도) | [piping-plan](../piping-plan/SKILL.md) |
 | 도면·시트·뷰 일반, ADP·ABA, 라이브러리, 도면 내보내기, Isodraft 아이소, Spooler 스풀 | D07–D09 | [e3d-draw-iso-spool](../e3d-draw-iso-spool/SKILL.md) |
-| Paragon 카탈로그·스펙, Propcon, Specon, Monitor·Admin·Lexicon, SMM·Integrator, 레이저·점군, IFC·SDNF·Bocad·DGN·STL·RVM, 배치 유틸리티 | D10–D15 | [e3d-cata-admin-interop](../e3d-cata-admin-interop/SKILL.md) |
+| 카탈로그·스펙·UDA **읽기 전용 조회**, 계통도(SMM) 검색, 레이저 점군 참조, IFC·SDNF·Bocad·DGN·STL·RVM 교환, 로컬 파일 변환 | D10(조회), D12–D15 | [e3d-cata-interop](../e3d-cata-interop/SKILL.md) |
+| Monitor·Admin·Lexicon·Global·DB/MDB 구성 변경, 카탈로그·스펙·물성 쓰기, 공유 `PMLLIB` 수정 | D11, D10(쓰기) | **제외 (Admin 전담 — Tier X, 에이전트 간섭 금지)** |
 | 기능 위치, 명령 키, 자동화 가능성만 묻는 경우 | 전체 | 이 스킬과 아래 카탈로그 조회 |
 
 한 요청이 여러 도메인에 걸치면 모델 데이터를 바꾸는 작업(D05·D06)을 먼저 끝낸다. 도면·아이소·스풀·내보내기(D07–D09, D14)는 갱신된 모델에서 다시 만든다.
@@ -29,8 +30,8 @@ E3D 2.10 설치본 정적 분석 카탈로그를 근거로 답한다. 이 카탈
 | ID | 도메인 | 주 모듈 | 대표 Tier |
 |---|---|---|---|
 | D00 | 네이티브 커널·런타임 | 공통 (`core.dll`, `Core3D.dll`) | X |
-| D01 | Dabacon DB·Project·MDB·Global·Revision | 공통 | 1 (Claim·Revision 1→2, Global 2/4) |
-| D02 | PML1·PML2·PML.NET 엔진 | 공통 | 1 (브리지), 3 (`pmlscan.exe`) |
+| D01 | Dabacon DB·Project·MDB·Revision | 공통 | 1 (Claim·Revision 1→2; Global·DB 관리는 Admin X) |
+| D02 | PML1·PML2·PML.NET 엔진 | 공통 | 1 (브리지) |
 | D03 | 응용 프레임워크·셸·UnitSets | 공통 | 4 (UnitSets 1/2) |
 | D04 | 공유 서비스(Find·Reporting·StatusController 등) | Monitor를 뺀 6개 모듈 | 2 |
 | D05 | 설계 코어(Clasher·CSG·질량·홀·템플릿) | Design 78 | 1 (클래시·기하), 2 |
@@ -38,12 +39,12 @@ E3D 2.10 설치본 정적 분석 카탈로그를 근거로 답한다. 이 카탈
 | D07 | Draw·Draft·ADP·ABA·CIE·Exporter | Draw 40 / Draft 79 | 2 (CIE 편집은 4) |
 | D08 | Isodraft | Isodraft 33 | 2 (+3?) |
 | D09 | Spooler | Spooler 83 | 2 |
-| D10 | Paragon·카탈로그·스펙·Propcon·Specon | Paragon 81 / Propcon 27 / Specon 17 | 2 |
-| D11 | Monitor·Admin·Lexicon | Monitor 0 | 2/X |
+| D10 | 카탈로그·스펙·물성 조회(Paragon·Propcon·Specon) | 현재 세션 조회(Paragon 81/Propcon 27/Specon 17 쓰기 금지) | 2 (읽기 전용 조회만; 변경은 Admin X) |
+| D11 | Monitor·Admin·Lexicon | Monitor 0 (Admin 전담) | X (어드민 전담 — 에이전트 간섭 금지) |
 | D12 | SMM·Integrator·Diagrams·ConnMap | SMM 97 | 2/4 |
 | D13 | 레이저·점군(LFM) | Design + x64 `LFM.exe` | 3/4 |
 | D14 | 상호운용·내보내기·변환기 | Design 중심 | 2/3 |
-| D15 | 독립·배치 유틸리티 | 독립 EXE·BAT | 3 |
+| D15 | 로컬·배치 유틸리티 | 독립 EXE·BAT | 3 (로컬 변환·환경; DB/공유 PMLLIB 관리 도구는 Admin X) |
 
 도메인별 기능·진입점·근거는 [도메인 개요](references/domains-overview.md)에 있다. 모듈 번호·런처·x86 제약은 [모듈 배선](references/module-wiring.md)에, 자동화 경계와 대체 패턴은 [자동화 Tier](references/automation-tiers.md)에 있다.
 
@@ -70,7 +71,7 @@ python scripts/query_e3d_catalog.py --search ISODATA --json      # 에이전트�
 |---|---|
 | Draw와 Draft는 같은가? | 다르다. `draw.exe`가 Draw 40(.NET 4.6.1, CIE 계층), `dra.exe`가 Draft 79(.NET 4.0)다. 둘이 `PMLUI/DRA`를 공유한다 [관측] |
 | Spooler·Paragon·Propcon은 어떻게 뜨나? | 런처가 `des.exe -module=83/81/27 -modulename=<이름>`으로 띄운다 [관측] |
-| Admin·Lexicon EXE가 없다 | `adm.exe`·`lex.exe`는 설치본에 없다. 런처가 `mon.exe`로 대체하고, ADMIN 전환은 Monitor PML에 있다 [관측]. 원래 모듈에 도달하는지는 [미확인]이다 |
+| Admin·Lexicon·Monitor는? | **Admin 전담 비간섭 영역(Tier X)** 이다. `adm.exe`·`lex.exe`는 설치본에 없으며, 에이전트는 Admin·Monitor 모듈을 열거나 전환하지 않는다. DB 목록·UDA 허용값은 현재 Design/Draw 세션의 읽기 전용 API로만 조회한다 [관측] |
 | 외부 프로그램에서 E3D를 열 수 있나? | 공개 `Standalone.Start/Open/Finish`가 있고 호스트는 x86이어야 한다 [관측]. 창 없이 끝나는지는 [미확인] (U-08)이다 |
 | 점군(LFM)도 같은 프로세스인가? | 아니다. `laser/LFM.exe`만 x64이며 별도 프로세스다 [관측] |
 | 아이소·스풀을 배치로 돌릴 수 있나? | 모듈 세션의 PML 경로(Tier 2) 후보가 있다. 무인 배치 워크플로는 [미확인]이다 |
@@ -84,6 +85,7 @@ python scripts/query_e3d_catalog.py --search ISODATA --json      # 에이전트�
 
 ## 경계
 
+- **Admin·카탈로그 관리 영역(Tier X) 간섭 금지**: 프로젝트·MDB·DB 생성/설치/변경, 사용자·팀·권한, Monitor/Admin 모듈 전환, Lexicon UDA 정의, Global 멀티사이트, 카탈로그·스펙·물성 쓰기, DB 무결성 도구(DICE), 공유 `PMLLIB`·설치 디렉터리 수정은 에이전트가 실행·간섭하지 않는다. 기준 데이터는 현재 열린 세션의 읽기 전용 API로만 조회한다.
 - 마우스·키보드 조작이나 화면 캡처로 E3D GUI를 대신 조작하지 않는다. GUI 전용 기능은 위 대체 패턴을 쓰거나 사용자가 수행할 단계로 남긴다.
 - 라이선스·인증 경계(Tier X)는 분석·우회·조작 대상이 아니다. 기동이나 프로젝트 열기가 거부되면 E3D가 돌려준 메시지 원문만 전달하고 재시도하지 않는다.
 - 순정이 아닌 로컬·서드파티 애드온과 그 명령은 이 지도와 라우팅 대상에서 제외한다.

@@ -1,0 +1,4 @@
+interface:
+  display_name: "E3D 카탈로그 조회·SMM·Laser·외부 교환"
+  short_description: "스펙·카탈로그·UDA 읽기 전용 조회, SMM·점군 참조, IFC·SDNF·Bocad·DGN·STL·RVM 교환 (Admin 비간섭)"
+  default_prompt: "$e3d-cata-interop로 선택한 구조 영역을 SDNF로 내보내고, 적용된 프로파일 스펙을 읽기 전용으로 확인해 변환 로그와 출력 파일을 검수해줘."

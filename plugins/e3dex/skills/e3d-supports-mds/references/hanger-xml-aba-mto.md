@@ -31,7 +31,7 @@
 |---|---|
 | .NET | `Aveva.Supports.Implementation.HangerInterfaceXML.HangerInterfaceIo`: `.ctor(string)`, `SetInterfaceNameAndType(string)`, `CheckOutputFolderStructure()`, `GetBuildCommands()`, `GetExeBitmapPath(string)`, `Start(PMLNetAny, bool, Hashtable, string, string, string, bool, Hashtable)` |
 | 명령 키 | `AVEVA.MDS.CommandWitchHanger`(`setdb`, 폼 `mdsPrint`), `AVEVA.MDS.CommandWitchHangerPrint`, `AVEVA.MDS.CommandCreateHangerType`(`mdsCheckInterface`) |
-| UDA 정의 | `data/MDS-CPL-UDA.pmlmac`(`NEW UDA` 포함). Lexicon 변경이므로 관리자 작업이다. |
+| UDA 정의 | 행거용 UDA(`:mds*Load`, `:ustForces` 등)의 생성·변경은 Lexicon(전담 Admin 영역, Tier X) 작업이므로 에이전트가 실행하지 않는다. 조회만 수행하고 누락 시 관리자에게 요청한다. |
 
 ### 작업 순서
 
@@ -64,7 +64,7 @@
 
 | 구분 | 진입점 |
 |---|---|
-| Paragon | Addin `SUPP / SUPPORTS`, `AVEVA.Catalogue.CommandMdsDefaults`, `AVEVA.Catalogue.CommandMdsMduDatabase` |
+| Paragon (관리자 전용) | Paragon 쪽 MDS 기본값·MDU DB 구성은 전담 카탈로그/Admin 영역(Tier X)이므로 에이전트가 진입·수정하지 않는다. |
 | Design 측 MDU 선택 | `AVEVA.MDS.CommandMdsMduDatabase`(`setMduDb`) |
 | 응용 기본값 | `AVEVA.MDS.CommandApplicationDefaults`(폼 `mdsOptionsForm`, `mdsreloaddefs`), 사이트 `/MDS/ATTA/DEFAULTS` |
 | 표준 목록 | `MDSSTANDARDS.getAvailableStds(!type, !varToSet)` 및 유형별 setter(`setft`, `setrt`, `setct`, `setHvac` 등) |
