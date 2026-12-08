@@ -33,7 +33,8 @@ try {
         foreach ($process in @(Get-Process des,draw -ErrorAction SilentlyContinue)) {
             if ($process.Path) { $candidates.Add((Split-Path $process.Path -Parent)) }
         }
-        foreach ($path in @($env:PDMSUI, 'C:\AVEVA\Everything3D2.10', 'C:\Program Files (x86)\AVEVA\Everything3D2.10')) {
+        $pdmsUiParent = if ($env:PDMSUI) { Split-Path $env:PDMSUI -Parent } else { $null }
+        foreach ($path in @($env:AVEVA_DESIGN_EXE, $env:AVEVA_DESIGN_INSTALLED_DIR, $env:PDMSUI, $pdmsUiParent, 'C:\AVEVA\Everything3D2.10', 'C:\Program Files (x86)\AVEVA\Everything3D2.10')) {
             if ($path -and (Test-Path -LiteralPath (Join-Path $path 'des.exe'))) { $candidates.Add([IO.Path]::GetFullPath($path).TrimEnd('\')) }
         }
         foreach ($key in @('HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*','HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*')) {

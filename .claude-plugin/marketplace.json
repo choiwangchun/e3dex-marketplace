@@ -8,7 +8,7 @@
     {
       "name": "e3dex",
       "source": "./plugins/e3dex",
-      "description": "AVEVA E3D PIPE·Structures·장비·PLAN 작업 도구 (로그인 + Paddle 정기 구독 또는 관리자가 부여한 수동 이용 권한)"
+      "description": "AVEVA E3D PIPE·Structures·장비·PLAN 작업 도구 및 E3D 2.10 전 16개 도메인(DB/Clash·서포트/MDS·Draw/ABA/ADP·Isodraft·Spooler·Paragon·Interop) 스킬 스위트 (로그인 + Paddle 정기 구독 또는 관리자가 부여한 수동 이용 권한)"
     }
   ]
 }

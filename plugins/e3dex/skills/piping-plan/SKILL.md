@@ -23,3 +23,7 @@ description: AVEVA E3D DRAW에서 기존 배관 모델의 PIPING PLAN을 작성�
 | DWG 및 출력 | [DWG·PDF 검수](references/export.md)에 따라 최종 DWG를 다시 열어 객체와 색을 확인하고, 해당 DWG의 페이지 설정으로 출력한 PDF를 확인한다. 파일 형식은 요청에 맞춘다. |
 
 수정 후 시트를 갱신하고 모델 참조와 뷰 배치를 다시 읽는다. DWG 후처리로 만든 레이어·치수·페이지 설정은 DRAW 시트에 반영된 항목과 구분해 보고한다. 납품 파일 위치와 DRAW의 실제 저장 상태를 적는다.
+
+## 연계 스킬
+
+도면 외 자동화나 연관 모델 작업은 해당 스킬로 이어간다: [Draw·ADP·ABA·아이소·스풀러](../e3d-draw-iso-spool/SKILL.md) · [배관 설계](../e3d-pipe-design/SKILL.md) · [E3D 전체 기능 맵](../e3d-feature-map/SKILL.md).
