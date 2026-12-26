@@ -1,0 +1,158 @@
+E3DEX — Proprietary License 1.0
+Copyright (c) 2026 choiwangchun. All rights reserved.
+LicenseRef-E3DEX-Subscription-Proprietary-1.0
+https://github.com/choiwangchun/e3dex-marketplace
+
+한국어가 원문이며 영어 번역과 차이가 있으면 한국어가 우선합니다.
+The Korean text governs if the English translation differs.
+
+[한국어]
+
+1. 적용 대상
+
+이 저장소와 배포 패키지의 코드, 바이너리, 스크립트, 스킬, 프롬프트, 설정, 문서
+등에서 choiwangchun(이하 “권리자”)이 저작권을 보유한 부분을 “보호 대상”이라
+합니다. 권리자는 명시적으로 허락한 범위 외의 모든 권리를 보유합니다. 공개
+저장소에 게시했다는 사실만으로 오픈 소스 이용 허락이 부여되지는 않습니다.
+
+2. 허용되는 이용
+
+유효한 Paddle 정기 구독이 있거나 관리자가 별도로 이용을 승인한 계정의 사용자만
+E3DEX를 실행할 수 있습니다. 이용 기간과 범위는 해당 구독 또는 승인 조건을
+따릅니다. 이용 자격을 확인하거나 구독을 시작하기 위한 설치와 로그인은
+허용합니다.
+
+권리자는 이 조건을 지키는 이용자에게 공식 배포본을 변경 없이 설치하고
+업데이트하며 본인의 작업에 사용할 비독점적 이용권을 부여합니다. 이용권은
+양도하거나 재허락할 수 없습니다. 설치, 설정, 업데이트 및 정상 실행에 필요한
+복제와 공식 기능을 통한 Claude Code 및 Codex의 스킬·프롬프트 처리를 허용합니다.
+
+회사 업무와 유료 프로젝트에도 사용할 수 있습니다. 이용자가 작업한 설계, 도면,
+모델 등 결과물은 고객에게 납품할 수 있습니다. 권리자는 이 조건으로 이용자의
+작업물에 대한 권리를 주장하지 않습니다. 보호 대상 자체를 결과물에 포함해 배포할
+권한은 부여하지 않습니다.
+
+3. 별도 서면 허락이 필요한 행위
+
+이 조건에서 허용한 경우를 제외하고, 다음 행위는 유상·무상, 사내·외부 이용을
+불문하고 권리자의 사전 서면 허락이 필요합니다. 보호 대상의 일부만 이용하거나
+출처를 밝혀도 마찬가지입니다.
+
+가. 보호 대상을 복제, 수정, 번역, 변환하거나 이를 바탕으로 2차적저작물을
+   만드는 행위. 소스, 스킬, 프롬프트 등을 추출해 별도로 쓰거나 다른 플러그인,
+   제품, 사내 도구 또는 서비스에 편입하는 행위.
+
+나. 보호 대상을 제3자에게 제공하거나 다른 저장소 또는 마켓플레이스에 다시
+   게시하는 행위. 재배포, 재포장, 판매, 대여, 재허락 또는 다른 이름으로
+   제공하는 행위.
+
+다. 계정이나 접근 권한을 공유하는 행위. 제3자가 플러그인 기능을 직접
+   이용하도록 호스팅하거나 API, 프록시 또는 구독 서비스로 제공하는 행위.
+
+라. 인증, 구독 확인, 기기 등록 또는 이용 제한을 우회하거나 무력화하는 행위.
+   보호 대상을 역설계, 역컴파일 또는 역어셈블하는 행위.
+
+마. 보호 대상을 수집해 별도의 데이터세트나 지식베이스를 만들거나 AI 모델의
+   학습, 미세 조정 또는 증류에 사용하는 행위.
+
+바. 저작권, 저작자, 출처 또는 이용 조건 표시를 삭제하거나 변조하는 행위.
+   보호 대상을 자신이 만든 것처럼 표시하거나 자신의 제품이 권리자의 공식
+   제품이거나 승인을 받은 것처럼 표시하는 행위.
+
+4. 예외와 별도 권리
+
+이 조건은 관련 법령이 허용하는 이용, GitHub 이용약관에 따라 GitHub 및
+이용자에게 부여된 권리(공개 저장소의 열람과 GitHub 내 포크 등), 별도 계약으로
+부여된 권리를 제한하지 않습니다. GitHub에서 포크할 수 있다는 사실만으로 외부
+재배포나 별도 제품화를 허락하지 않습니다.
+
+제3자 자료에는 해당 권리자의 조건이 적용됩니다. Python 관련 조건은 플러그인
+폴더의 runtime/PYTHON-LICENSE.txt를 참조하세요. 이 조건은 제3자의 소프트웨어나
+상표에 대한 권리를 부여하지 않습니다.
+
+5. 이용 종료와 문의
+
+이용 자격이 끝나거나 이용 조건을 위반하면 이 조건에 따른 플러그인 이용을
+중단해야 합니다. 이미 적법하게 작성한 작업물은 계속 이용할 수 있습니다. 그 밖의
+용도로 이용하려면 상단에 기재된 공식 저장소의 소유자에게 용도와 범위를 알리고
+사전에 서면 허락을 받아야 합니다. 답변이 없으면 허락을 받은 것으로 볼 수
+없습니다.
+
+[English]
+
+1. Scope
+
+These terms cover the code, binaries, scripts, skills, prompts, configuration,
+documentation and other works in this repository and its packages to the extent
+choiwangchun (the “rights holder”) owns the copyright in them (“Materials”).
+The rights holder reserves all rights not expressly granted. Public
+availability does not constitute an open source license.
+
+2. Permitted use
+
+Only users of an account with an active Paddle subscription or access granted
+by the administrator may run E3DEX, within the scope and duration of that
+subscription or approval. You may also install the plugin and sign in to check
+eligibility or start a subscription.
+
+Subject to these terms, the rights holder grants you a non-exclusive,
+non-transferable, non-sublicensable license to install, update and use the
+unmodified official distribution for your own work. This includes copies needed
+for installation, configuration, updates and normal operation, and processing
+of skills and prompts by Claude Code and Codex as part of the official
+features.
+
+You may use the plugin for your professional work, including paid projects. You
+may deliver your designs, drawings, models and other work products to clients.
+The rights holder claims no rights in your work under these terms. This does
+not permit distributing the Materials inside a deliverable.
+
+3. Uses requiring prior written permission
+
+Except as permitted by these terms, the following acts require the rights
+holder’s prior written permission, even for internal or unpaid use, use of only
+part of the Materials, or use with attribution.
+
+a. Copying, modifying, translating, adapting or creating derivative works of
+   the Materials. Extracting code, skills, prompts or other Materials for
+   separate use or incorporating them into another plugin, product, internal
+   tool or service.
+
+b. Sharing the Materials with others or republishing them in another
+   repository or marketplace. Redistributing, repackaging, selling, renting,
+   sublicensing or rebranding them.
+
+c. Sharing accounts or access rights, hosting the plugin for third parties
+   to operate, or offering its functionality to them through an API, proxy or
+   subscription service.
+
+d. Bypassing or disabling authentication, subscription checks, device
+   registration or access limits. Reverse engineering, decompiling or
+   disassembling the Materials.
+
+e. Collecting the Materials to build a separate dataset or knowledge base,
+   or using them to train, fine-tune or distill an AI model.
+
+f. Removing or altering copyright, authorship, source or license notices.
+   Claiming the Materials as your own or falsely implying official origin or
+   endorsement.
+
+4. Exceptions and separate rights
+
+These terms do not restrict uses permitted by applicable law, rights granted to
+GitHub or its users under the GitHub Terms of Service (including viewing and
+forking a public repository on GitHub), or rights granted by separate
+agreement. A GitHub fork does not by itself authorize external redistribution
+or use in a separate product.
+
+Third-party materials remain subject to their respective terms. See
+runtime/PYTHON-LICENSE.txt in the plugin directory for the Python notices. This
+license grants no rights to third-party software or trademarks.
+
+5. End of use and permissions
+
+If your access ends or you breach these terms, you must stop using the plugin
+under this license. You may continue to use work products lawfully created
+earlier. For other uses, describe the intended purpose and scope to the owner
+of the official repository named above and obtain written permission in
+advance. Silence is not consent.

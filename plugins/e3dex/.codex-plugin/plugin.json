@@ -1,5 +1,6 @@
 {
   "name": "e3dex",
+  "license": "LicenseRef-E3DEX-Subscription-Proprietary-1.0",
   "version": "4.8.0",
   "description": "열린 프로젝트·작업 DB를 선택하는 E3D 통합 도구 및 설계·도면·교환 스킬 스위트 (PIPE·Structures·장비·서포트·Draw/ABA·Isodraft·Spooler·카탈로그 조회·Interop, Admin 비간섭)",
   "author": {
